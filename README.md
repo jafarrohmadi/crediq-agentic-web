@@ -35,6 +35,24 @@ Large Language Models routinely hallucinate compound amortization schedules, mon
 
 ---
 
+## Call Crediq From Your Own Agentic Website (3-Line Copy-Paste)
+
+Any Open Agentic Website (e-commerce checkout, B2B procurement, travel financing, etc.) can invoke Crediq's live zero-hallucination loan calculator (`check_core_health`, `get_products`, `compare_tenors`) directly from its visitor's browser with zero API keys or backend setup:
+
+1. Add `"https://crediq.id"` to `allowed_peers` in your `agent-manifest.json`.
+2. Add `"https://crediq.id/agentic/crediq_lending"` to your calling agent's `tools` list in your `.hocon` file.
+3. Add a consent-card label in `link_labels`:
+
+```json
+"link_labels": {
+  "https://crediq.id/agentic/crediq_lending": "Crediq Credit Advisor"
+}
+```
+
+Verified live with `check_partner.mjs https://crediq.id/agentic/crediq_lending` (`OK: can be called from other sites`, open CORS `*`).
+
+---
+
 ## Run Locally & Verify
 
 ```bash
