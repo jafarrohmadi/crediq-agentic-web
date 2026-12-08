@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "crediq_lending",
+  "front_man": "crediq_advisor",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; cross-site agents call shared deterministic read tools through bridge/action-bridge.html."
+}

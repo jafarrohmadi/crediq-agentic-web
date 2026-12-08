@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crediq Open Agentic Lending Portal — Deterministic Finance on the Open Agentic Web</title>
+  <meta name="description" content="Open Agentic Web lending portal connected to the live Crediq Core double-entry lending engine (https://crediq.id). Run zero-hallucination loan simulations and OJK compliance checks directly in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <div class="brand-title">Crediq Open Agentic Lending Portal</div>
+          <div class="brand-sub">Worldwide Agentic Web MVP 0.3 · Zero-Hallucination Core Banking</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="core-health-badge" class="health-badge" data-state="loading">Checking Crediq Core…</span>
+        <a class="nav-link" href="agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a class="nav-link" href="crediq_lending.network.json" target="_blank" rel="noopener">network.json</a>
+        <a class="nav-link" href="https://crediq.id" target="_blank" rel="noopener">Crediq Core</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">OPEN AGENTIC WEB · LIVE DOUBLE-ENTRY CORE</span>
+        <h1>Deterministic Lending &amp; OJK Compliance — Natively in Your Browser</h1>
+        <p class="lead">
+          LLMs hallucinate loan amortization math. This open agentic website runs a portable multi-agent
+          network directly in your browser (BYOK), grounded in live deterministic endpoints at
+          <code>https://crediq.id</code> — and shares its public read tools via
+          <code>bridge/action-bridge.html</code> so other agentic websites can call Crediq too.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-val">0.0000</div>
+          <div class="stat-lbl">Double-Entry GL Drift</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">3 Public</div>
+          <div class="stat-lbl">Cross-Site Bridge Tools</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">100% Cap</div>
+          <div class="stat-lbl">OJK Compliance Check</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="products-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="products-heading">1. Credit Products</h2>
+          <p class="panel-sub">Select a product to load its default rate and interest method into the live simulator.</p>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="sim-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="sim-heading">2. Live Deterministic Tenor Simulator</h2>
+          <p id="sim-meta" class="panel-sub">Connected to POST https://crediq.id/public/v1/compare-tenors</p>
+        </div>
+      </div>
+
+      <form id="sim-form" class="sim-form">
+        <label class="field">
+          <span>Principal (IDR)</span>
+          <input id="sim-principal" type="number" min="500000" max="500000000" step="100000" value="15000000" required />
+        </label>
+        <label class="field">
+          <span>Annual Rate (% p.a.)</span>
+          <input id="sim-rate" type="number" min="1" max="60" step="0.5" value="24" required />
+        </label>
+        <label class="field">
+          <span>Interest Method</span>
+          <select id="sim-type">
+            <option value="DECLINING_BALANCE">Declining Balance (Annuity)</option>
+            <option value="FLAT">Flat Rate</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary">Run Live Comparison</button>
+      </form>
+
+      <p id="sim-error" class="error-banner" hidden></p>
+
+      <div class="table-wrap">
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th>Tenor</th>
+              <th>Monthly Installment</th>
+              <th>Total Interest</th>
+              <th>Total Repayable</th>
+              <th>OJK 100% Cap</th>
+            </tr>
+          </thead>
+          <tbody id="sim-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="prequal-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="prequal-heading">3. Lock Pre-Qualification Quote</h2>
+          <p class="panel-sub">
+            Lock a deterministic quote reference for the active simulation above (or ask the AI assistant below — it will always show a confirmation dialog first).
+          </p>
+        </div>
+      </div>
+
+      <form id="prequal-form" class="sim-form">
+        <label class="field">
+          <span>Borrower / Company Name</span>
+          <input id="pq-name" type="text" minlength="2" maxlength="80" placeholder="PT Nusantara Ops" required />
+        </label>
+        <label class="field">
+          <span>Contact Email</span>
+          <input id="pq-email" type="email" placeholder="Enter contact email" required />
+        </label>
+        <label class="field">
+          <span>Tenor (Months)</span>
+          <select id="pq-tenor">
+            <option value="3">3 months</option>
+            <option value="6" selected>6 months</option>
+            <option value="12">12 months</option>
+            <option value="24">24 months</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary">Lock Pre-Qualification Quote</button>
+      </form>
+
+      <p id="pq-error" class="error-banner" hidden></p>
+      <div id="prequal-receipt" class="receipt-box" hidden></div>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Crediq Credit Advisor</h2>
+      <p>
+        Compare live Indonesian Rupiah loan tenors, verify OJK 100% cap compliance, update the calculator above,
+        and lock a pre-qualification quote — all running directly in your browser with your own LLM key.
+      </p>
+      <p class="assistant-note">
+        Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.
+      </p>
+      <p id="assistant-status" role="status">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the live calculator directly.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="panel spec-panel" aria-labelledby="interop-heading">
+      <h2 id="interop-heading">Open Agentic Web Interoperability</h2>
+      <p class="panel-sub">
+        Other Open Agentic Websites can reference this network URL (<code>https://crediq.id/agentic/crediq_lending</code>) to call Crediq's live deterministic lending tools (<code>check_core_health</code>, <code>get_products</code>, <code>compare_tenors</code>) from their own browser runtime via <code>bridge/action-bridge.html</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Crediq Open Agentic Lending Portal · Apache-2.0 Open Source</span>
+      <span>Live Core Engine: <a href="https://crediq.id" target="_blank" rel="noopener">crediq.id</a></span>
+    </div>
+  </footer>
+</body>
+</html>

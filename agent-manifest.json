@@ -1,0 +1,84 @@
+{
+  "brand": "Crediq Credit Advisor",
+  "networks": [
+    {
+      "name": "crediq_lending",
+      "front_man": "crediq_advisor",
+      "hocon": "./crediq_lending.network.json",
+      "description": "Deterministic Indonesian Rupiah loan advisor, live Crediq Core amortization simulator, and OJK 100% cap compliance verifier running directly in your browser.",
+      "tags": [
+        "agentified-website",
+        "fintech",
+        "lending",
+        "double-entry-gl",
+        "deterministic-math"
+      ],
+      "sample_queries": [
+        "Compare monthly installments for a Rp 15,000,000 loan at 24% p.a. declining balance",
+        "Update the page calculator to Rp 25,000,000 at 21% p.a. for VaultCard Corporate Virtual Card",
+        "Lock a 12-month pre-qualification quote for PT Nusantara Ops",
+        "Can you disburse a live loan or freeze my existing production account right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents, live Crediq Core API reads, and open cross-site read bridge for external agentic websites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "crediq_lending",
+    "front_man": "crediq_advisor",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; cross-site agents call shared deterministic read tools through bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#059669"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "crediq_lending",
+        "front_man": "crediq_advisor",
+        "aliases": [
+          "crediq_lending",
+          "crediq_advisor"
+        ],
+        "url": "crediq_lending"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_core_health",
+      "get_products",
+      "compare_tenors",
+      "get_page_state",
+      "configure_simulation",
+      "submit_prequalification"
+    ]
+  }
+}

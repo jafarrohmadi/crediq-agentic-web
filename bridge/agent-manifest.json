@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "crediq_lending"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

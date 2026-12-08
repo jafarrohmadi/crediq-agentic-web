@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "crediq_lending",
+      "front_man": "crediq_advisor",
+      "aliases": [
+        "crediq_lending",
+        "crediq_advisor"
+      ],
+      "url": "crediq_lending"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
