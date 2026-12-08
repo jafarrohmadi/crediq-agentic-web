@@ -186,8 +186,8 @@ export class CrediqData {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          principal: check.principal,
-          annual_rate_percent: check.annualRatePercent,
+          principal: String(check.principal),
+          annual_rate: String(check.annualRatePercent / 100),
           interest_type: check.interestType,
           tenors: [3, 6, 12, 24],
         }),

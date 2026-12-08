@@ -25,7 +25,7 @@ function createFakeFetch() {
     if (u.endsWith("/public/v1/compare-tenors")) {
       const body = JSON.parse(init.body || "{}");
       const p = Number(body.principal || 0);
-      const r = Number(body.annual_rate_percent || 24) / 100;
+      const r = Number(body.annual_rate || 0.24);
       const comparisons = [3, 6, 12, 24].map((m) => {
         const totalInterest = Math.round(p * r * (m / 12));
         const totalPayment = p + totalInterest;
