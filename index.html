@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Crediq — Open Agentic Lending Portal</title>
-  <meta name="description" content="Open Agentic Web lending portal connected to the live Crediq Core double-entry lending engine (https://crediq.id). Run zero-hallucination loan simulations and OJK compliance checks directly in your browser." />
-  <link rel="stylesheet" href="styles.css?v=2" />
-  <link rel="stylesheet" href="assistant.css?v=2" />
+  <title>Crediq — Open Agentic Lending</title>
+  <meta name="description" content="Deterministic Indonesian Rupiah loan simulator and Open Agentic Web network powered by Crediq Core (https://crediq.id)." />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="assistant.css?v=3" />
   <script type="module" src="script.js"></script>
   <script type="module" src="site.js"></script>
 </head>
@@ -15,13 +15,11 @@
     <div class="container topbar-inner">
       <div class="brand">
         <span class="brand-wordmark">CREDIQ</span>
-        <span class="brand-sep" aria-hidden="true">/</span>
-        <span class="brand-path mono">agentic</span>
+        <span class="brand-path mono">/agentic</span>
       </div>
-      <nav class="topbar-nav" aria-label="Protocol artifacts">
-        <span id="core-health-badge" class="health-indicator mono" data-state="loading">Checking core…</span>
+      <nav class="topbar-nav" aria-label="Links">
+        <span id="core-health-badge" class="health-indicator mono" data-state="loading">Checking…</span>
         <a class="nav-link mono" href="agent-manifest.json" target="_blank" rel="noopener">manifest.json</a>
-        <a class="nav-link mono" href="crediq_lending.network.json" target="_blank" rel="noopener">network.json</a>
         <a class="nav-link mono" href="https://crediq.id" target="_blank" rel="noopener">crediq.id</a>
       </nav>
     </div>
@@ -30,32 +28,22 @@
   <main class="container">
     <section class="hero">
       <div class="hero-left">
-        <p class="kicker mono">WORLDWIDE AGENTIC WEB · MVP PROFILE 0.3</p>
-        <h1>Deterministic lending math,<br />executed in the open browser.</h1>
-        <p class="lead">
-          Language models hallucinate amortization schedules and regulatory caps. This open agentic
-          website runs a portable multi-agent network directly in your browser (BYOK), grounded in
-          live double-entry endpoints at <code class="mono">https://crediq.id</code> — and exposes
-          its public read tools via <code class="mono">bridge/action-bridge.html</code> for any
-          external agentic website to call.
-        </p>
+        <p class="kicker mono">OPEN AGENTIC WEB · MVP 0.3</p>
+        <h1>Deterministic lending,<br />in the browser.</h1>
+        <p class="lead">Live amortization and OJK compliance from <code class="mono">crediq.id</code> — callable by humans and external agents.</p>
       </div>
       <dl class="hero-ledger">
         <div class="ledger-row">
-          <dt class="mono">TRIAL BALANCE DRIFT</dt>
-          <dd class="mono">0.0000 IDR</dd>
+          <dt class="mono">GL DRIFT</dt>
+          <dd class="mono">0.0000</dd>
         </div>
         <div class="ledger-row">
-          <dt class="mono">PUBLIC BRIDGE TOOLS</dt>
-          <dd class="mono">3 READ ACTIONS (*)</dd>
+          <dt class="mono">BRIDGE TOOLS</dt>
+          <dd class="mono">3 PUBLIC</dd>
         </div>
         <div class="ledger-row">
-          <dt class="mono">REGULATORY GUARDRAIL</dt>
-          <dd class="mono">OJK 100% COST CAP</dd>
-        </div>
-        <div class="ledger-row">
-          <dt class="mono">AGENT NETWORK URL</dt>
-          <dd class="mono">/agentic/crediq_lending</dd>
+          <dt class="mono">OJK CAP</dt>
+          <dd class="mono">100% MAX</dd>
         </div>
       </dl>
     </section>
@@ -63,10 +51,7 @@
     <section class="band" aria-labelledby="products-heading">
       <div class="band-head">
         <span class="band-num mono">01</span>
-        <div>
-          <h2 id="products-heading">Credit Products</h2>
-          <p class="band-sub">Select a product to load its default rate and interest method into the live simulator.</p>
-        </div>
+        <h2 id="products-heading">Products</h2>
       </div>
       <div id="product-grid" class="product-grid"></div>
     </section>
@@ -74,10 +59,8 @@
     <section class="band" aria-labelledby="sim-heading">
       <div class="band-head">
         <span class="band-num mono">02</span>
-        <div>
-          <h2 id="sim-heading">Live Deterministic Tenor Simulator</h2>
-          <p id="sim-meta" class="band-sub mono">POST https://crediq.id/public/v1/compare-tenors</p>
-        </div>
+        <h2 id="sim-heading">Tenor Simulator</h2>
+        <span id="sim-meta" class="band-meta mono"></span>
       </div>
 
       <form id="sim-form" class="control-strip">
@@ -86,17 +69,17 @@
           <input id="sim-principal" type="number" min="500000" max="500000000" step="100000" value="15000000" required />
         </label>
         <label class="field">
-          <span>Annual Rate (% p.a.)</span>
+          <span>Rate (% p.a.)</span>
           <input id="sim-rate" type="number" min="1" max="60" step="0.5" value="24" required />
         </label>
         <label class="field">
-          <span>Interest Method</span>
+          <span>Method</span>
           <select id="sim-type">
-            <option value="DECLINING_BALANCE">Declining Balance (Annuity)</option>
+            <option value="DECLINING_BALANCE">Declining Balance</option>
             <option value="FLAT">Flat Rate</option>
           </select>
         </label>
-        <button type="submit" class="btn-primary">Run Live Comparison</button>
+        <button type="submit" class="btn-primary">Compare</button>
       </form>
 
       <p id="sim-error" class="error-banner" hidden></p>
@@ -106,10 +89,10 @@
           <thead>
             <tr>
               <th>Tenor</th>
-              <th>Monthly Installment</th>
-              <th>Total Interest</th>
-              <th>Total Repayable</th>
-              <th>OJK 100% Cap</th>
+              <th>Monthly</th>
+              <th>Interest</th>
+              <th>Total</th>
+              <th>OJK Cap</th>
             </tr>
           </thead>
           <tbody id="sim-tbody"></tbody>
@@ -120,26 +103,20 @@
     <section class="band" aria-labelledby="prequal-heading">
       <div class="band-head">
         <span class="band-num mono">03</span>
-        <div>
-          <h2 id="prequal-heading">Lock Pre-Qualification Quote</h2>
-          <p class="band-sub">
-            Lock a deterministic quote reference for the active simulation above. When triggered by
-            the AI assistant below, the browser always opens a confirmation dialog first.
-          </p>
-        </div>
+        <h2 id="prequal-heading">Pre-Qualification</h2>
       </div>
 
       <form id="prequal-form" class="control-strip">
         <label class="field">
-          <span>Borrower / Company Name</span>
+          <span>Borrower / Company</span>
           <input id="pq-name" type="text" minlength="2" maxlength="80" placeholder="PT Nusantara Ops" required />
         </label>
         <label class="field">
-          <span>Contact Email</span>
-          <input id="pq-email" type="email" placeholder="Enter contact email" required />
+          <span>Email</span>
+          <input id="pq-email" type="email" placeholder="Enter email" required />
         </label>
         <label class="field">
-          <span>Tenor (Months)</span>
+          <span>Tenor</span>
           <select id="pq-tenor">
             <option value="3">3 months</option>
             <option value="6" selected>6 months</option>
@@ -157,21 +134,11 @@
     <section id="assistant" class="band assistant-band" aria-labelledby="assistant-heading">
       <div class="band-head">
         <span class="band-num mono">04</span>
-        <div>
-          <h2 id="assistant-heading">Ask Crediq Credit Advisor</h2>
-          <p class="band-sub">
-            Runs the declarative 2-agent network (<code class="mono">crediq_advisor</code> +
-            <code class="mono">compliance_auditor</code>) directly in your browser using your own LLM key.
-          </p>
-        </div>
+        <h2 id="assistant-heading">Credit Advisor</h2>
+        <span id="assistant-status" class="band-meta mono" role="status">Connecting…</span>
       </div>
 
-      <p class="assistant-note">
-        Your messages and this page's data go only to the LLM provider you choose below. Irreversible actions require your explicit confirmation before execution.
-      </p>
-      <p id="assistant-status" role="status">
-        Connecting the assistant… If this message stays, the assistant could not load. You can still use the live calculator directly.
-      </p>
+      <p class="assistant-note">Runs in your browser (BYOK). Irreversible actions require confirmation.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -181,28 +148,12 @@
         <div data-ns-slot="settings"></div>
       </div>
     </section>
-
-    <section class="band interop-band" aria-labelledby="interop-heading">
-      <div class="band-head">
-        <span class="band-num mono">05</span>
-        <div>
-          <h2 id="interop-heading">Cross-Site Agent Interoperability</h2>
-          <p class="band-sub">
-            External Open Agentic Websites can reference
-            <code class="mono">https://crediq.id/agentic/crediq_lending</code> to call
-            <code class="mono">check_core_health</code>, <code class="mono">get_products</code>,
-            and <code class="mono">compare_tenors</code> via
-            <code class="mono">bridge/action-bridge.html</code> with open CORS.
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Crediq Open Agentic Lending Portal · Apache-2.0 Open Source</span>
-      <span class="mono">Core API: <a href="https://crediq.id" target="_blank" rel="noopener">crediq.id</a> · <a href="https://github.com/jafarrohmadi/crediq-agentic-web" target="_blank" rel="noopener">GitHub</a></span>
+      <span class="mono">crediq.id/agentic/crediq_lending · Apache-2.0</span>
+      <span class="mono"><a href="https://github.com/jafarrohmadi/crediq-agentic-web" target="_blank" rel="noopener">GitHub</a></span>
     </div>
   </footer>
 </body>

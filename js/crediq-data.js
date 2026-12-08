@@ -16,7 +16,7 @@ export class CrediqData {
       maxPrincipalIDR: 100_000_000,
       supportedTenorsMonths: [3, 6, 12, 24],
       ojkCapEnabled: true,
-      summary: "Fixed monthly annuity installments with declining-balance interest and OJK 100% total-cost cap.",
+      summary: "Monthly annuity installments, declining balance.",
     },
     {
       id: "vaultcard-vcc",
@@ -28,7 +28,7 @@ export class CrediqData {
       maxPrincipalIDR: 250_000_000,
       supportedTenorsMonths: [3, 6, 12],
       ojkCapEnabled: true,
-      summary: "Revolving corporate spending limit with statement-based billing cycles and instant freeze/unfreeze controls.",
+      summary: "Revolving corporate limit, statement-based billing.",
     },
     {
       id: "working-capital-bullet",
@@ -40,7 +40,7 @@ export class CrediqData {
       maxPrincipalIDR: 500_000_000,
       supportedTenorsMonths: [3, 6, 12],
       ojkCapEnabled: true,
-      summary: "Short-term invoice and inventory financing with flat-rate pricing and single maturity settlement.",
+      summary: "Short-term flat rate, single maturity settlement.",
     },
   ];
 
