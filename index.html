@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Crediq — Open Agentic Lending</title>
   <meta name="description" content="Deterministic Indonesian Rupiah loan simulator and Open Agentic Web network powered by Crediq Core (https://crediq.id)." />
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <link rel="stylesheet" href="assistant.css?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="assistant.css?v=4" />
   <script type="module" src="script.js"></script>
   <script type="module" src="site.js"></script>
 </head>
@@ -31,6 +34,10 @@
         <p class="kicker mono">OPEN AGENTIC WEB · MVP 0.3</p>
         <h1>Deterministic lending,<br />in the browser.</h1>
         <p class="lead">Live amortization and OJK compliance from <code class="mono">crediq.id</code> — callable by humans and external agents.</p>
+        <div class="hero-actions">
+          <a class="btn-primary btn-link" href="#sim-heading">Run Simulator</a>
+          <a class="btn-secondary btn-link" href="#assistant">Open Credit Advisor</a>
+        </div>
       </div>
       <dl class="hero-ledger">
         <div class="ledger-row">
@@ -89,10 +96,10 @@
           <thead>
             <tr>
               <th>Tenor</th>
-              <th>Monthly</th>
-              <th>Interest</th>
-              <th>Total</th>
-              <th>OJK Cap</th>
+              <th class="num">Monthly</th>
+              <th class="num">Interest</th>
+              <th class="num">Total</th>
+              <th class="num">OJK Cap</th>
             </tr>
           </thead>
           <tbody id="sim-tbody"></tbody>
@@ -152,8 +159,12 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="mono">crediq.id/agentic/crediq_lending · Apache-2.0</span>
-      <span class="mono"><a href="https://github.com/jafarrohmadi/crediq-agentic-web" target="_blank" rel="noopener">GitHub</a></span>
+      <span class="mono">Endpoint: <a href="crediq_lending.network.json" target="_blank" rel="noopener">crediq.id/agentic/crediq_lending</a> · CORS * · Apache-2.0</span>
+      <span class="footer-links mono">
+        <a href="agent-manifest.json" target="_blank" rel="noopener">manifest.json</a>
+        <a href="crediq_lending.network.json" target="_blank" rel="noopener">network.json</a>
+        <a href="https://github.com/jafarrohmadi/crediq-agentic-web" target="_blank" rel="noopener">GitHub</a>
+      </span>
     </div>
   </footer>
 </body>
